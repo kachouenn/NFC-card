@@ -73,6 +73,9 @@
         display: flex;
         flex-direction: column;
         gap: 12px;
+        .btn-profile {
+          background-color: #334155;
+        }
       }
       .btn {
         display: flex;
@@ -124,8 +127,9 @@
         font-weight: 600;
         cursor: pointer;
       }
-      .copy-btn:active {
-        background: #e2e8f0;
+      .btn-profile {
+        background-color: #1e293b;
+        margin-top: 12px;
       }
     </style>
   </head>
@@ -165,6 +169,8 @@
         <!-- ★ここを書き換える③：電話番号（ハイフンなし） -->
         <a href="tel:07031095081" class="btn btn-tel"> 電話をかける </a>
       </div>
+
+      <a href="profile.html" class="btn btn-profile"> プロフィール </a>
 
       <div class="phone-box">
         <!-- ★表示用の電話番号も書き換える -->
