@@ -73,20 +73,17 @@
         display: flex;
         flex-direction: column;
         gap: 12px;
-        .btn-profile {
-          background-color: #334155;
-        }
       }
       .btn {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 10px;
+        position: relative;
         text-decoration: none;
         color: #ffffff;
         font-weight: 700;
         font-size: 15px;
-        padding: 14px 18px;
+        padding: 13px 18px 13px 54px;
         border-radius: 14px;
         transition:
           transform 0.15s ease,
@@ -97,15 +94,66 @@
         transform: scale(0.97);
         opacity: 0.9;
       }
+      /* アイコンがないボタンの文字を中央にする設定 */
+      .btn-no-icon {
+        padding-left: 18px;
+      }
+      /* ボタン内のアプリアイコンを左側にピタッと揃える設定 */
+      .icon-clip {
+        position: absolute;
+        left: 18px;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .btn-icon {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      /* LINEアイコンの白い余白を拡大して隠す */
+      .btn-icon-line {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.42);
+      }
+      /* Discord画像の中央ロゴを大きく拡大し、少し左へ寄せる */
+      .btn-icon-discord {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 52%;
+        transform: translateX(-3.5px) scale(2.2);
+      }
       /* ブランドカラー */
       .btn-line {
         background-color: #06c755;
+      }
+      .btn-insta {
+        background: linear-gradient(
+          45deg,
+          #f09433 0%,
+          #e6683c 25%,
+          #dc2743 50%,
+          #cc2366 75%,
+          #bc1888 100%
+        );
       }
       .btn-discord {
         background-color: #5865f2;
       }
       .btn-tel {
         background-color: #0ea5e9;
+      }
+      .btn-profile {
+        background-color: #1e293b;
+        margin-top: 12px;
       }
       .phone-box {
         margin-top: 18px;
@@ -127,9 +175,8 @@
         font-weight: 600;
         cursor: pointer;
       }
-      .btn-profile {
-        background-color: #1e293b;
-        margin-top: 12px;
+      .copy-btn:active {
+        background: #e2e8f0;
       }
     </style>
   </head>
@@ -146,34 +193,52 @@
       </p>
 
       <div class="links">
-        <!-- ★ここを書き換える①：LINEの友だち追加URL（LINEアプリの「マイQRコード」→「リンクをコピー」で取得できます） -->
         <a
           href="https://line.me/ti/p/hzqBCgEdzS"
           target="_blank"
           rel="noopener"
           class="btn btn-line"
         >
-          LINE で友達追加
+          <span class="icon-clip">
+            <img src="app icon3.png" alt="" class="btn-icon-line" />
+          </span>
+          <span>LINE で友達追加</span>
         </a>
 
-        <!-- ★ここを書き換える②：DiscordのプロフィールURL（https://discord.com/users/あなたのユーザーID） -->
+        <a
+          href="https://www.instagram.com/invites/contact/?utm_content=sr33iol&knvt=1308n1j9ffemz"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-insta"
+        >
+          <span class="icon-clip">
+            <img src="app icon2.png" alt="" class="btn-icon" />
+          </span>
+          <span>Instagram でフォロー</span>
+        </a>
+
         <a
           href="https://discord.gg/gsW5eVFv"
           target="_blank"
           rel="noopener"
           class="btn btn-discord"
         >
-          Discord で友達追加
+          <span class="icon-clip">
+            <img src="app icon1.png" alt="" class="btn-icon-discord" />
+          </span>
+          <span>Discord で友達追加</span>
         </a>
 
-        <!-- ★ここを書き換える③：電話番号（ハイフンなし） -->
-        <a href="tel:07031095081" class="btn btn-tel"> 電話をかける </a>
+        <a href="tel:07031095081" class="btn btn-tel btn-no-icon">
+          <span>電話をかける</span>
+        </a>
       </div>
 
-      <a href="profile.html" class="btn btn-profile"> プロフィール </a>
+      <a href="profile.html" class="btn btn-profile btn-no-icon">
+        <span>プロフィール</span>
+      </a>
 
       <div class="phone-box">
-        <!-- ★表示用の電話番号も書き換える -->
         <span id="phone-text">070-3109-5081</span>
         <button class="copy-btn" onclick="copyPhone()">番号をコピー</button>
       </div>
