@@ -81,10 +81,14 @@
         position: relative;
         text-decoration: none;
         color: #ffffff;
+        font-family: inherit;
         font-weight: 700;
         font-size: 15px;
         padding: 13px 18px 13px 54px;
+        border: none;
         border-radius: 14px;
+        width: 100%;
+        cursor: pointer;
         transition:
           transform 0.15s ease,
           opacity 0.15s ease;
@@ -217,17 +221,12 @@
           <span>Instagram でフォロー</span>
         </a>
 
-        <a
-          href="https://discord.gg/gsW5eVFv"
-          target="_blank"
-          rel="noopener"
-          class="btn btn-discord"
-        >
+        <button type="button" class="btn btn-discord" onclick="copyDiscord()">
           <span class="icon-clip">
             <img src="app icon1.png" alt="" class="btn-icon-discord" />
           </span>
-          <span>Discord で友達追加</span>
-        </a>
+          <span id="discord-text">Discord で友達追加</span>
+        </button>
 
         <a href="tel:07031095081" class="btn btn-tel btn-no-icon">
           <span>電話をかける</span>
@@ -245,9 +244,36 @@
     </div>
 
     <script>
+      function copyToClipboard(text, callback) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(callback);
+        } else {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          document.execCommand("copy");
+          document.body.removeChild(textarea);
+          callback();
+        }
+      }
+
+      function copyDiscord() {
+        copyToClipboard("daiki8789", () => {
+          const text = document.getElementById("discord-text");
+          text.innerText = "名前がクリップボードにコピーされました！";
+          setTimeout(() => {
+            text.innerText = "Discord で友達追加";
+          }, 2000);
+        });
+      }
+
       function copyPhone() {
         const phone = document.getElementById("phone-text").innerText;
-        navigator.clipboard.writeText(phone).then(() => {
+        copyToClipboard(phone, () => {
           const btn = document.querySelector(".copy-btn");
           btn.innerText = "コピー完了！";
           setTimeout(() => {
